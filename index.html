@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <p class="eyebrow">STUDENT PRODUCTIVITY</p>
+        <h1>My Study Planner</h1>
+        <p class="subtitle">Plan your tasks, track your progress, and stay focused.</p>
+      </div>
+      <div class="date-card">
+        <span>Today's date</span>
+        <strong id="today"></strong>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <article class="summary-card">
+        <span>Total tasks</span>
+        <strong id="totalCount">0</strong>
+      </article>
+      <article class="summary-card">
+        <span>Pending</span>
+        <strong id="pendingCount">0</strong>
+      </article>
+      <article class="summary-card">
+        <span>Completed</span>
+        <strong id="completedCount">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2 id="formTitle">Add a study task</h2>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="form-grid">
+          <label>
+            Task name
+            <input id="taskName" type="text" placeholder="e.g. Revise Python functions" required maxlength="80">
+          </label>
+          <label>
+            Subject
+            <input id="subject" type="text" placeholder="e.g. Python" required maxlength="40">
+          </label>
+          <label>
+            Due date
+            <input id="dueDate" type="date" required>
+          </label>
+          <label>
+            Priority
+            <select id="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary" type="submit" id="saveButton">Add task</button>
+          <button class="secondary hidden" type="button" id="cancelEdit">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>My tasks</h2>
+          <p class="muted">Edit, complete, or delete your study tasks.</p>
+        </div>
+        <label class="filter-label">
+          Filter
+          <select id="filter">
+            <option value="All">All tasks</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </label>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <p id="emptyMessage" class="empty">No tasks yet. Add your first study task above.</p>
+    </section>
+
+    <footer>Study Planner · Your tasks are saved in this browser.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
