@@ -42,3 +42,5 @@ No installation, server, API key, or database is required.
 
 ## Data Storage Note
 Tasks are stored in the browser's local storage on the device and browser where the app is used. Clearing browser data may remove saved tasks.
+
+Updated the Study Planner project using a Git feature branch.
